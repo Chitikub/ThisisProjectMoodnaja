@@ -1,26 +1,30 @@
-@import "tailwindcss";
+/* src/app/globals.css */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* ใช้ min-height เพื่อให้สีครอบคลุมทั้งหน้าจอแม้เนื้อหาน้อย */
+  min-height: 100vh; 
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* ใส่ !important เพื่อบังคับให้สีเปลี่ยนแน่นอน */
+  background: linear-gradient(180deg, #E2D1F9 0%, #F69D9D 100%) !important;
+  background-attachment: fixed; /* ล็อกพื้นหลังไม่ให้เลื่อนตามการ Scroll */
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.error-input {
+  border-color: #ef4444 !important;
+  background-color: #fef2f2 !important;
 }
